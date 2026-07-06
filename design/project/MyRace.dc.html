@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3EDE3;font-family:'Nunito',system-ui,sans-serif}
+.dv-turn{padding:40px 44px 32px;scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:36px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}
+.dv-opt:target .dv-oid{background:#FF6B35;color:#fff}
+.dv-next{margin:26px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}
+@keyframes mrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes mrPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes mrFall{0%{transform:translateY(-40px) rotate(0deg)}100%{transform:translateY(880px) rotate(560deg)}}
+@keyframes mrPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+</style>
+</helmet>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">MyRace — social fitness &amp; habit competition · playful warm palette · tap the phone to explore all screens</span></div>
+<div class="dv-opts">
+
+<!-- ══════════════════ 1a · Interactive mobile prototype ══════════════════ -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Mobile app — fully tappable: bottom nav, races, create flow, podium, profile, connected apps</div>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" hint-size="402px,874px">
+<div style="height:100%;display:flex;flex-direction:column;background:#FFF7ED;font-family:'Nunito',sans-serif;color:#3B2313;">
+<div style="flex:1;overflow:auto;display:flex;flex-direction:column;">
+
+<!-- ─────────── HOME ─────────── -->
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Home / Dashboard" style="display:flex;flex-direction:column;gap:18px;padding:70px 20px 24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;flex-direction:column;gap:2px;">
+      <div style="font-family:'Baloo 2';font-weight:800;font-size:26px;line-height:1.1;">Hey Maya! 👋</div>
+      <div style="font-size:13.5px;font-weight:700;color:#A2846A;">{{ moodLine }}</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;background:#FFFFFF;border-radius:999px;padding:8px 14px;box-shadow:0 4px 14px rgba(255,107,53,.14);">
+      <span style="font-size:17px;animation:mrPulse 1.6s ease-in-out infinite;display:inline-block;">🔥</span>
+      <span style="font-family:'Baloo 2';font-weight:800;font-size:16px;color:#FF6B35;">14</span>
+      <span style="font-size:11px;font-weight:800;color:#A2846A;">day streak</span>
+    </div>
+  </div>
+
+  <!-- avatar + level -->
+  <div style="display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,#FFE9D2,#FFDDBB);border-radius:24px;padding:18px 20px;">
+    <div style="position:relative;flex:none;animation:mrFloat 3.2s ease-in-out infinite;">
+      <div style="position:relative;width:92px;height:92px;background:{{ heroAv }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.06);">
+        <div style="position:absolute;top:32px;left:24px;width:11px;height:{{ eyeH }};background:#3B2313;border-radius:999px;"></div>
+        <div style="position:absolute;top:32px;left:52px;width:11px;height:{{ eyeH }};background:#3B2313;border-radius:999px;"></div>
+        <div style="position:absolute;top:52px;left:34px;width:22px;height:11px;border-bottom:3px solid #3B2313;border-radius:0 0 22px 22px;box-sizing:border-box;"></div>
+        <div style="position:absolute;top:8px;left:30px;width:28px;height:12px;background:#7C3AED;border-radius:10px 10px 3px 3px;"></div>
+      </div>
+      <div style="position:absolute;bottom:-4px;right:-6px;width:30px;height:30px;background:#FFFFFF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,.12);">{{ moodBadge }}</div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:7px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span style="font-family:'Baloo 2';font-weight:800;font-size:17px;">Level 12 · Trailblazer</span>
+        <span style="font-size:12px;font-weight:800;color:#A2846A;">340 / 500 XP</span>
+      </div>
+      <div style="height:12px;background:rgba(255,255,255,.8);border-radius:999px;overflow:hidden;">
+        <div style="width:68%;height:100%;background:linear-gradient(90deg,#FFB627,#FF6B35);border-radius:999px;"></div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#A2846A;">160 XP to Level 13 — new scarf unlocks 🧣</div>
+    </div>
+  </div>
+
+  <!-- today's stats -->
+  <div style="display:flex;align-items:baseline;justify-content:space-between;">
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:18px;">Today</div>
+    <div style="font-size:12.5px;font-weight:800;color:#FF6B35;">+132 pts so far</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
+    <sc-for list="{{ todayStats }}" as="st" hint-placeholder-count="3">
+      <div style="background:#FFFFFF;border-radius:20px;padding:14px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(59,35,19,.06);">
+        <div style="position:relative;width:62px;height:62px;">
+          <svg width="62" height="62" viewBox="0 0 62 62" style="transform:rotate(-90deg);">
+            <circle cx="31" cy="31" r="26" fill="none" stroke="#F4E7D7" stroke-width="7"></circle>
+            <circle cx="31" cy="31" r="26" fill="none" stroke="{{ st.color }}" stroke-width="7" stroke-linecap="round" stroke-dasharray="{{ st.dash }}"></circle>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;">{{ st.icon }}</div>
+        </div>
+        <div style="font-family:'Baloo 2';font-weight:800;font-size:15px;line-height:1;">{{ st.val }}</div>
+        <div style="font-size:10.5px;font-weight:800;color:#A2846A;text-align:center;">{{ st.sub }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- friends feed -->
+  <div style="font-family:'Baloo 2';font-weight:800;font-size:18px;">Friends right now</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <sc-for list="{{ feed }}" as="f" hint-placeholder-count="4">
+      <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:18px;padding:12px 14px;box-shadow:0 4px 14px rgba(59,35,19,.05);">
+        <div style="position:relative;width:42px;height:42px;flex:none;background:{{ f.av }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;">
+          <div style="position:absolute;top:14px;left:11px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:14px;left:25px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:24px;left:15px;width:11px;height:6px;border-bottom:2px solid #3B2313;border-radius:0 0 10px 10px;box-sizing:border-box;"></div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:1px;">
+          <div style="font-size:13.5px;font-weight:800;"><span style="color:#FF6B35;">{{ f.name }}</span> {{ f.text }}</div>
+          <div style="font-size:11px;font-weight:700;color:#B49A80;">{{ f.time }} · {{ f.pts }}</div>
+        </div>
+        <div style="font-size:18px;">{{ f.emoji }}</div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ─────────── TOURNAMENTS ─────────── -->
+<sc-if value="{{ isTournaments }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Tournaments" style="display:flex;flex-direction:column;gap:14px;padding:70px 20px 24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:26px;">Races 🏁</div>
+    <div onClick="{{ goCreate }}" style="display:flex;align-items:center;gap:6px;background:#FF6B35;color:#FFFFFF;border-radius:999px;padding:11px 16px;font-family:'Baloo 2';font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 6px 16px rgba(255,107,53,.35);" style-hover="transform:translateY(-1px);">+ Create a race</div>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <sc-for list="{{ tourTabs }}" as="tt" hint-placeholder-count="2">
+      <div onClick="{{ tt.pick }}" style="padding:9px 18px;border-radius:999px;font-family:'Baloo 2';font-weight:800;font-size:14px;cursor:pointer;background:{{ tt.bg }};color:{{ tt.c }};">{{ tt.label }}</div>
+    </sc-for>
+  </div>
+
+  <sc-if value="{{ tourMine }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <sc-for list="{{ myRaces }}" as="r" hint-placeholder-count="3">
+        <div onClick="{{ r.open }}" style="background:#FFFFFF;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;box-shadow:0 6px 18px rgba(59,35,19,.06);" style-hover="box-shadow:0 10px 24px rgba(255,107,53,.18);">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:44px;height:44px;border-radius:14px;background:{{ r.tileBg }};display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;">{{ r.icon }}</div>
+            <div style="flex:1;">
+              <div style="font-family:'Baloo 2';font-weight:800;font-size:16px;">{{ r.name }}</div>
+              <div style="font-size:12px;font-weight:700;color:#A2846A;">{{ r.meta }}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-family:'Baloo 2';font-weight:800;font-size:16px;color:#FF6B35;">{{ r.rank }}</div>
+              <div style="font-size:10.5px;font-weight:800;color:#B49A80;">your rank</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div style="display:flex;">
+              <sc-for list="{{ r.faces }}" as="fa" hint-placeholder-count="4">
+                <div style="width:26px;height:26px;background:{{ fa.av }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;border:2px solid #FFFFFF;margin-left:-6px;"></div>
+              </sc-for>
+              <div style="margin-left:6px;font-size:12px;font-weight:800;color:#A2846A;align-self:center;">{{ r.players }}</div>
+            </div>
+            <div style="background:#FFF1E0;color:#E0641F;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:900;">⏱ {{ r.left }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ tourBrowse }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <sc-for list="{{ openRaces }}" as="o" hint-placeholder-count="4">
+        <div style="background:#FFFFFF;border-radius:22px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(59,35,19,.06);">
+          <div style="width:44px;height:44px;border-radius:14px;background:{{ o.tileBg }};display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;">{{ o.icon }}</div>
+          <div style="flex:1;">
+            <div style="font-family:'Baloo 2';font-weight:800;font-size:15.5px;">{{ o.name }}</div>
+            <div style="font-size:12px;font-weight:700;color:#A2846A;">{{ o.meta }}</div>
+          </div>
+          <div onClick="{{ o.join }}" style="background:{{ o.btnBg }};color:{{ o.btnC }};border-radius:999px;padding:10px 18px;font-family:'Baloo 2';font-weight:800;font-size:13.5px;cursor:pointer;">{{ o.btnLabel }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- ─────────── CREATE RACE ─────────── -->
+<sc-if value="{{ isCreate }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Create tournament" style="display:flex;flex-direction:column;gap:18px;padding:70px 20px 24px;">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div onClick="{{ goTournaments }}" style="width:40px;height:40px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(59,35,19,.08);font-size:18px;font-weight:800;color:#A2846A;">‹</div>
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:24px;">New race</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:13px;font-weight:900;color:#A2846A;letter-spacing:.4px;">NAME YOUR RACE</div>
+    <div style="background:#FFFFFF;border-radius:16px;padding:15px 16px;font-family:'Baloo 2';font-weight:700;font-size:17px;border:2px solid #FFD9AE;">Finals Week Step-Off ✏️</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:13px;font-weight:900;color:#A2846A;letter-spacing:.4px;">CATEGORY</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <sc-for list="{{ createCats }}" as="cc" hint-placeholder-count="4">
+        <div onClick="{{ cc.pick }}" style="padding:14px 12px;border-radius:16px;text-align:center;font-family:'Baloo 2';font-weight:800;font-size:15px;cursor:pointer;background:{{ cc.bg }};color:{{ cc.c }};border:2px solid {{ cc.bd }};">{{ cc.label }}</div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:13px;font-weight:900;color:#A2846A;letter-spacing:.4px;">DURATION</div>
+    <div style="display:flex;gap:8px;">
+      <sc-for list="{{ createDurs }}" as="cd" hint-placeholder-count="3">
+        <div onClick="{{ cd.pick }}" style="flex:1;padding:12px 8px;border-radius:999px;text-align:center;font-family:'Baloo 2';font-weight:800;font-size:14px;cursor:pointer;background:{{ cd.bg }};color:{{ cd.c }};border:2px solid {{ cd.bd }};">{{ cd.label }}</div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:13px;font-weight:900;color:#A2846A;letter-spacing:.4px;">WHO CAN JOIN</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <sc-for list="{{ createWho }}" as="cw" hint-placeholder-count="4">
+        <div onClick="{{ cw.pick }}" style="padding:13px 12px;border-radius:16px;display:flex;align-items:center;gap:8px;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:14px;cursor:pointer;background:{{ cw.bg }};color:{{ cw.c }};border:2px solid {{ cw.bd }};"><span style="font-size:17px;">{{ cw.icon }}</span>{{ cw.label }}</div>
+      </sc-for>
+    </div>
+  </div>
+  <div onClick="{{ goDetail }}" style="margin-top:6px;background:linear-gradient(90deg,#FF8A3D,#FF6B35);color:#FFFFFF;border-radius:999px;padding:17px;text-align:center;font-family:'Baloo 2';font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 8px 20px rgba(255,107,53,.4);" style-hover="transform:translateY(-1px);">Create race 🏁</div>
+  <div style="text-align:center;font-size:12px;font-weight:700;color:#B49A80;">Friends get an invite the moment you hit create</div>
+</div>
+</sc-if>
+
+<!-- ─────────── TOURNAMENT DETAIL ─────────── -->
+<sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Tournament live leaderboard" style="display:flex;flex-direction:column;">
+  <div style="background:linear-gradient(140deg,#FF8A3D,#FF6B35 55%,#E8501F);color:#FFFFFF;padding:70px 20px 20px;display:flex;flex-direction:column;gap:12px;">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div onClick="{{ goTournaments }}" style="width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:800;">‹</div>
+      <div style="flex:1;">
+        <div style="font-family:'Baloo 2';font-weight:800;font-size:22px;line-height:1.1;">Dorm Dash 🏃</div>
+        <div style="font-size:12.5px;font-weight:800;opacity:.85;">Steps · Dorm Floor 3 · 8 racers</div>
+      </div>
+      <div style="background:rgba(255,255,255,.22);border-radius:14px;padding:8px 12px;text-align:center;">
+        <div style="font-family:'Baloo 2';font-weight:800;font-size:15px;line-height:1;">2d 14h</div>
+        <div style="font-size:10px;font-weight:800;opacity:.85;">left</div>
+      </div>
+    </div>
+    <div onClick="{{ goPodium }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;background:#FFFFFF;color:#E0641F;border-radius:999px;padding:8px 14px;font-family:'Baloo 2';font-weight:800;font-size:12.5px;cursor:pointer;">🏆 Last week's results ›</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;padding:16px 20px 24px;">
+    <sc-for list="{{ detailRows }}" as="d" hint-placeholder-count="8">
+      <div style="display:flex;align-items:center;gap:12px;background:{{ d.bg }};border:2px solid {{ d.bd }};border-radius:18px;padding:11px 14px;">
+        <div style="width:26px;font-family:'Baloo 2';font-weight:800;font-size:16px;color:{{ d.rankC }};text-align:center;flex:none;">{{ d.rank }}</div>
+        <div style="position:relative;width:40px;height:40px;flex:none;background:{{ d.av }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;">
+          <div style="position:absolute;top:13px;left:10px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:13px;left:24px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:23px;left:14px;width:11px;height:6px;border-bottom:2px solid #3B2313;border-radius:0 0 10px 10px;box-sizing:border-box;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14.5px;font-weight:800;">{{ d.name }}</div>
+          <div style="font-size:11.5px;font-weight:700;color:#B49A80;">{{ d.sub }}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'Baloo 2';font-weight:800;font-size:15px;">{{ d.score }}</div>
+          <div style="font-size:11.5px;font-weight:900;color:{{ d.mvc }};">{{ d.mv }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ─────────── PODIUM ─────────── -->
+<sc-if value="{{ isPodium }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Podium / results" style="position:relative;flex:1;display:flex;flex-direction:column;background:linear-gradient(170deg,#7C3AED,#5B21B6 70%);color:#FFFFFF;overflow:hidden;min-height:100%;">
+  {{ confetti }}
+  <div style="display:flex;flex-direction:column;gap:4px;align-items:center;padding:76px 20px 0;position:relative;">
+    <div onClick="{{ goDetail }}" style="position:absolute;left:20px;top:66px;width:40px;height:40px;border-radius:999px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;font-weight:800;">‹</div>
+    <div style="font-size:12px;font-weight:900;letter-spacing:1.5px;opacity:.75;">DORM DASH · WEEK 3</div>
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:28px;">Race finished! 🎉</div>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:26px 24px 0;animation:mrPop .5s ease-out;">
+    <sc-for list="{{ podium }}" as="p" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:96px;">
+        <div style="font-size:26px;">{{ p.medal }}</div>
+        <div style="position:relative;width:{{ p.avSize }};height:{{ p.avSize }};background:{{ p.av }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;border:3px solid rgba(255,255,255,.5);">
+          <div style="position:absolute;top:32%;left:24%;width:6px;height:8px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:32%;left:58%;width:6px;height:8px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:56%;left:36%;width:13px;height:7px;border-bottom:2.5px solid #3B2313;border-radius:0 0 12px 12px;box-sizing:border-box;"></div>
+        </div>
+        <div style="font-family:'Baloo 2';font-weight:800;font-size:15px;">{{ p.name }}</div>
+        <div style="width:100%;height:{{ p.h }};background:{{ p.block }};border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;box-sizing:border-box;">
+          <div style="font-family:'Baloo 2';font-weight:800;font-size:22px;color:#3B2313;">{{ p.place }}</div>
+          <div style="font-size:11px;font-weight:900;color:rgba(59,35,19,.65);">{{ p.score }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:#FFF7ED;color:#3B2313;border-radius:26px 26px 0 0;padding:20px 20px 26px;display:flex;flex-direction:column;gap:12px;margin-top:-2px;flex:1;">
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:17px;">Bonus medals</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <sc-for list="{{ bonusMedals }}" as="b" hint-placeholder-count="4">
+        <div style="background:#FFFFFF;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(59,35,19,.06);">
+          <div style="font-size:24px;">{{ b.e }}</div>
+          <div>
+            <div style="font-size:12.5px;font-weight:900;">{{ b.title }}</div>
+            <div style="font-size:11.5px;font-weight:700;color:#A2846A;">{{ b.who }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="text-align:center;font-size:13px;font-weight:800;color:#7C3AED;background:#F1E8FF;border-radius:999px;padding:11px;">You took silver — +250 pts &amp; a new trophy 🥈</div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ─────────── LEADERBOARDS ─────────── -->
+<sc-if value="{{ isRanks }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Leaderboards" style="display:flex;flex-direction:column;gap:14px;padding:70px 20px 24px;">
+  <div style="font-family:'Baloo 2';font-weight:800;font-size:26px;">Leaderboards 🏆</div>
+  <div style="display:flex;gap:7px;flex-wrap:wrap;">
+    <sc-for list="{{ lbTabs }}" as="lt" hint-placeholder-count="4">
+      <div onClick="{{ lt.pick }}" style="padding:9px 15px;border-radius:999px;font-family:'Baloo 2';font-weight:800;font-size:13.5px;cursor:pointer;background:{{ lt.bg }};color:{{ lt.c }};">{{ lt.label }}</div>
+    </sc-for>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <sc-for list="{{ lbRows }}" as="l" hint-placeholder-count="8">
+      <div style="display:flex;align-items:center;gap:12px;background:{{ l.bg }};border:2px solid {{ l.bd }};border-radius:18px;padding:11px 14px;">
+        <div style="width:26px;font-family:'Baloo 2';font-weight:800;font-size:16px;color:{{ l.rankC }};text-align:center;flex:none;">{{ l.rank }}</div>
+        <div style="position:relative;width:40px;height:40px;flex:none;background:{{ l.av }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;">
+          <div style="position:absolute;top:13px;left:10px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:13px;left:24px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:23px;left:14px;width:11px;height:6px;border-bottom:2px solid #3B2313;border-radius:0 0 10px 10px;box-sizing:border-box;"></div>
+        </div>
+        <div style="flex:1;font-size:14.5px;font-weight:800;">{{ l.name }}</div>
+        <div style="text-align:right;">
+          <div style="font-family:'Baloo 2';font-weight:800;font-size:15px;">{{ l.score }}</div>
+          <div style="font-size:11.5px;font-weight:900;color:{{ l.mvc }};">{{ l.mv }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ─────────── FRIENDS & GROUPS ─────────── -->
+<sc-if value="{{ isFriends }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Friends and groups" style="display:flex;flex-direction:column;gap:14px;padding:70px 20px 24px;">
+  <div style="font-family:'Baloo 2';font-weight:800;font-size:26px;">Friends 👥</div>
+  <div style="background:#FFFFFF;border-radius:999px;padding:13px 18px;font-size:14px;font-weight:700;color:#B49A80;box-shadow:0 4px 12px rgba(59,35,19,.05);">🔍 Search people or groups…</div>
+  <div style="font-family:'Baloo 2';font-weight:800;font-size:17px;">Your groups</div>
+  <div style="display:flex;flex-direction:column;gap:9px;">
+    <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:18px;padding:13px 14px;box-shadow:0 4px 12px rgba(59,35,19,.05);">
+        <div style="width:42px;height:42px;border-radius:14px;background:{{ g.tileBg }};display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;">{{ g.icon }}</div>
+        <div style="flex:1;">
+          <div style="font-size:14.5px;font-weight:800;">{{ g.name }}</div>
+          <div style="font-size:11.5px;font-weight:700;color:#A2846A;">{{ g.meta }}</div>
+        </div>
+        <div style="font-size:12.5px;font-weight:900;color:#7C3AED;">{{ g.badge }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="font-family:'Baloo 2';font-weight:800;font-size:17px;">Suggested</div>
+  <div style="display:flex;flex-direction:column;gap:9px;">
+    <sc-for list="{{ suggested }}" as="s" hint-placeholder-count="2">
+      <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:18px;padding:11px 14px;box-shadow:0 4px 12px rgba(59,35,19,.05);">
+        <div style="position:relative;width:40px;height:40px;flex:none;background:{{ s.av }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;">
+          <div style="position:absolute;top:13px;left:10px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:13px;left:24px;width:5px;height:7px;background:#3B2313;border-radius:999px;"></div>
+          <div style="position:absolute;top:23px;left:14px;width:11px;height:6px;border-bottom:2px solid #3B2313;border-radius:0 0 10px 10px;box-sizing:border-box;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:14.5px;font-weight:800;">{{ s.name }}</div>
+          <div style="font-size:11.5px;font-weight:700;color:#A2846A;">{{ s.meta }}</div>
+        </div>
+        <div onClick="{{ s.add }}" style="background:{{ s.btnBg }};color:{{ s.btnC }};border-radius:999px;padding:9px 16px;font-family:'Baloo 2';font-weight:800;font-size:13px;cursor:pointer;">{{ s.btnLabel }}</div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<!-- ─────────── PROFILE ─────────── -->
+<sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Avatar and profile" style="display:flex;flex-direction:column;gap:16px;padding:70px 20px 24px;">
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div style="position:relative;flex:none;">
+      <div style="position:relative;width:84px;height:84px;background:{{ heroAv }};border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;box-shadow:inset -6px -8px 0 rgba(0,0,0,.06);">
+        <div style="position:absolute;top:29px;left:22px;width:10px;height:{{ eyeH }};background:#3B2313;border-radius:999px;"></div>
+        <div style="position:absolute;top:29px;left:48px;width:10px;height:{{ eyeH }};background:#3B2313;border-radius:999px;"></div>
+        <div style="position:absolute;top:48px;left:31px;width:20px;height:10px;border-bottom:3px solid #3B2313;border-radius:0 0 20px 20px;box-sizing:border-box;"></div>
+        <div style="position:absolute;top:7px;left:27px;width:26px;height:11px;background:#7C3AED;border-radius:9px 9px 3px 3px;"></div>
+      </div>
+    </div>
+    <div style="flex:1;">
+      <div style="font-family:'Baloo 2';font-weight:800;font-size:22px;">Maya 🏁</div>
+      <div style="font-size:13px;font-weight:800;color:#A2846A;">Level 12 · Trailblazer · 2,391 pts</div>
+      <div style="margin-top:6px;height:10px;background:#F4E7D7;border-radius:999px;overflow:hidden;"><div style="width:68%;height:100%;background:linear-gradient(90deg,#FFB627,#FF6B35);"></div></div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:17px;">Dress up your blob</div>
+    <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;">
+      <sc-for list="{{ outfits }}" as="ou" hint-placeholder-count="5">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:#FFFFFF;border-radius:16px;padding:10px 12px;min-width:64px;box-shadow:0 4px 12px rgba(59,35,19,.05);opacity:{{ ou.op }};border:2px solid {{ ou.bd }};">
+          <div style="font-size:22px;">{{ ou.e }}</div>
+          <div style="font-size:10.5px;font-weight:900;color:#A2846A;text-align:center;">{{ ou.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:baseline;justify-content:space-between;">
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:17px;">Trophy case</div>
+    <div style="font-size:12px;font-weight:900;color:#FF6B35;">🥇 2 · 🥈 3 · 🥉 1</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+    <sc-for list="{{ trophies }}" as="tr" hint-placeholder-count="8">
+      <div style="background:{{ tr.bg }};border-radius:16px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:{{ tr.op }};">
+        <div style="font-size:24px;">{{ tr.e }}</div>
+        <div style="font-size:9.5px;font-weight:900;color:#A2846A;text-align:center;line-height:1.2;">{{ tr.label }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <sc-for list="{{ pStats }}" as="ps" hint-placeholder-count="4">
+      <div style="background:#FFFFFF;border-radius:16px;padding:12px 14px;box-shadow:0 4px 12px rgba(59,35,19,.05);">
+        <div style="font-family:'Baloo 2';font-weight:800;font-size:18px;color:#FF6B35;">{{ ps.val }}</div>
+        <div style="font-size:11.5px;font-weight:800;color:#A2846A;">{{ ps.label }}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div onClick="{{ goConnect }}" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:18px;padding:14px;cursor:pointer;box-shadow:0 4px 12px rgba(59,35,19,.05);">
+    <div style="width:42px;height:42px;border-radius:14px;background:#EAF7EF;display:flex;align-items:center;justify-content:center;font-size:20px;">🔗</div>
+    <div style="flex:1;">
+      <div style="font-size:14.5px;font-weight:800;">Connected apps</div>
+      <div style="font-size:11.5px;font-weight:700;color:#A2846A;">Apple Health &amp; Google Fit syncing</div>
+    </div>
+    <div style="font-size:16px;color:#C9B49C;font-weight:800;">›</div>
+  </div>
+</div>
+</sc-if>
+
+<!-- ─────────── CONNECTED APPS ─────────── -->
+<sc-if value="{{ isConnect }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Connected apps" style="display:flex;flex-direction:column;gap:14px;padding:70px 20px 24px;">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div onClick="{{ goProfile }}" style="width:40px;height:40px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(59,35,19,.08);font-size:18px;font-weight:800;color:#A2846A;">‹</div>
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:24px;">Connected apps</div>
+  </div>
+  <div style="font-size:13.5px;font-weight:700;color:#A2846A;line-height:1.5;">Your activity syncs automatically — no manual logging. Steps, workouts and more flow straight into your races.</div>
+  <div style="display:flex;flex-direction:column;gap:10px;">
+    <sc-for list="{{ apps }}" as="ap" hint-placeholder-count="3">
+      <div style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border-radius:18px;padding:14px;box-shadow:0 4px 12px rgba(59,35,19,.05);">
+        <div style="width:44px;height:44px;border-radius:14px;background:{{ ap.tileBg }};display:flex;align-items:center;justify-content:center;font-size:21px;flex:none;">{{ ap.icon }}</div>
+        <div style="flex:1;">
+          <div style="font-size:14.5px;font-weight:800;">{{ ap.name }}</div>
+          <div style="font-size:11.5px;font-weight:700;color:#A2846A;">{{ ap.meta }}</div>
+        </div>
+        <div onClick="{{ ap.toggle }}" style="background:{{ ap.btnBg }};color:{{ ap.btnC }};border-radius:999px;padding:9px 16px;font-family:'Baloo 2';font-weight:800;font-size:13px;cursor:pointer;">{{ ap.btnLabel }}</div>
+      </div>
+    </sc-for>
+  </div>
+  <div style="background:#F1E8FF;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;">
+    <div style="font-size:13px;font-weight:900;color:#7C3AED;">How syncing works</div>
+    <div style="font-size:12.5px;font-weight:700;color:#6B5590;line-height:1.5;">👟 Steps → Apple Health / Google Fit · 💪 Gym sessions → Strava &amp; workouts · 📖 Pages → quick-log in one tap</div>
+  </div>
+</div>
+</sc-if>
+
+</div>
+
+<!-- bottom nav -->
+<div style="flex:none;display:flex;background:#FFFFFF;border-top:1.5px solid #F4E7D7;padding:8px 8px 26px;">
+  <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+    <div onClick="{{ n.pick }}" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer;min-height:44px;">
+      <div style="font-size:21px;filter:{{ n.filter }};">{{ n.icon }}</div>
+      <div style="font-size:10px;font-weight:900;color:{{ n.c }};">{{ n.label }}</div>
+    </div>
+  </sc-for>
+</div>
+</div>
+</x-import>
+</div>
+
+<!-- ══════════════════ 1b · Desktop dashboard ══════════════════ -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Desktop web — same dashboard, annotated to show how the mobile layout adapts</div>
+<div class="dv-card" style="width:1120px;border-radius:16px;">
+<div style="position:relative;background:#FFF7ED;font-family:'Nunito',sans-serif;color:#3B2313;display:flex;min-height:640px;">
+
+  <!-- nav rail -->
+  <div style="width:210px;flex:none;background:#FFFFFF;border-right:1.5px solid #F4E7D7;display:flex;flex-direction:column;padding:22px 14px;gap:6px;">
+    <div style="display:flex;align-items:center;gap:8px;padding:0 10px 18px;">
+      <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FFB627,#FF6B35);display:flex;align-items:center;justify-content:center;font-size:17px;">🏁</div>
+      <div style="font-family:'Baloo 2';font-weight:800;font-size:20px;">MyRace</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;background:#FFF1E0;color:#FF6B35;border-radius:12px;padding:11px 12px;font-weight:900;font-size:14px;">🏠 Home</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#A2846A;border-radius:12px;padding:11px 12px;font-weight:800;font-size:14px;">🏁 Races</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#A2846A;border-radius:12px;padding:11px 12px;font-weight:800;font-size:14px;">🏆 Ranks</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#A2846A;border-radius:12px;padding:11px 12px;font-weight:800;font-size:14px;">👥 Friends</div>
+    <div style="display:flex;align-items:center;gap:10px;color:#A2846A;border-radius:12px;padding:11px 12px;font-weight:800;font-size:14px;">🙂 Profile</div>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:10px;background:#FFF7ED;border-radius:14px;padding:10px;">
+      <div style="width:34px;height:34px;background:radial-gradient(circle at 32% 28%,#FFC98A,#FF6B35);border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;"></div>
+      <div><div style="font-weight:900;font-size:13px;">Maya</div><div style="font-size:11px;font-weight:800;color:#A2846A;">Lv 12 · 🔥 14</div></div>
+    </div>
+  </div>
+
+  <!-- main column -->
+  <div style="flex:1;padding:26px 26px 26px 28px;display:flex;flex-direction:column;gap:18px;min-width:0;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;">
+      <div style="font-family:'Baloo 2';font-weight:800;font-size:26px;">Hey Maya! 👋</div>
+      <div style="font-size:13px;font-weight:800;color:#FF6B35;">+132 pts today</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+      <div style="background:#FFFFFF;border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(59,35,19,.05);">
+        <div style="font-size:26px;">👟</div><div><div style="font-family:'Baloo 2';font-weight:800;font-size:19px;">6,842</div><div style="font-size:11.5px;font-weight:800;color:#A2846A;">of 8,000 steps</div></div>
+      </div>
+      <div style="background:#FFFFFF;border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(59,35,19,.05);">
+        <div style="font-size:26px;">📖</div><div><div style="font-family:'Baloo 2';font-weight:800;font-size:19px;">22</div><div style="font-size:11.5px;font-weight:800;color:#A2846A;">of 30 pages</div></div>
+      </div>
+      <div style="background:#FFFFFF;border-radius:18px;padding:16px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(59,35,19,.05);">
+        <div style="font-size:26px;">💪</div><div><div style="font-family:'Baloo 2';font-weight:800;font-size:19px;">1 / 1 ✓</div><div style="font-size:11.5px;font-weight:800;color:#A2846A;">gym session done</div></div>
+      </div>
+    </div>
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:18px;">Your races</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <div style="background:#FFFFFF;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(59,35,19,.05);">
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:40px;height:40px;border-radius:12px;background:#FFF1E0;display:flex;align-items:center;justify-content:center;font-size:20px;">🏃</div><div style="flex:1;"><div style="font-family:'Baloo 2';font-weight:800;font-size:15px;">Dorm Dash</div><div style="font-size:11.5px;font-weight:800;color:#A2846A;">Steps · 8 racers · 2d 14h left</div></div><div style="font-family:'Baloo 2';font-weight:800;font-size:16px;color:#FF6B35;">#2</div></div>
+      </div>
+      <div style="background:#FFFFFF;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(59,35,19,.05);">
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:40px;height:40px;border-radius:12px;background:#F1E8FF;display:flex;align-items:center;justify-content:center;font-size:20px;">📚</div><div style="flex:1;"><div style="font-family:'Baloo 2';font-weight:800;font-size:15px;">Bookworm Battle</div><div style="font-size:11.5px;font-weight:800;color:#A2846A;">Pages · 6 racers · 5d left</div></div><div style="font-family:'Baloo 2';font-weight:800;font-size:16px;color:#FF6B35;">#4</div></div>
+      </div>
+      <div style="background:#FFFFFF;border-radius:18px;padding:16px;box-shadow:0 6px 18px rgba(59,35,19,.05);">
+        <div style="display:flex;align-items:center;gap:10px;"><div style="width:40px;height:40px;border-radius:12px;background:#FFF3D6;display:flex;align-items:center;justify-content:center;font-size:20px;">🏋️</div><div style="flex:1;"><div style="font-family:'Baloo 2';font-weight:800;font-size:15px;">Office Olympics</div><div style="font-size:11.5px;font-weight:800;color:#A2846A;">Mixed · 12 racers · 1d 3h left</div></div><div style="font-family:'Baloo 2';font-weight:800;font-size:16px;color:#FF6B35;">#7</div></div>
+      </div>
+      <div style="border:2px dashed #E8D5BC;border-radius:18px;padding:16px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:800;font-size:14px;color:#C9A97E;">+ Create a race</div>
+    </div>
+  </div>
+
+  <!-- right feed column -->
+  <div style="width:290px;flex:none;border-left:1.5px solid #F4E7D7;padding:26px 22px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.45);">
+    <div style="font-family:'Baloo 2';font-weight:800;font-size:16px;">Friends right now</div>
+    <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:14px;padding:10px 12px;"><div style="width:32px;height:32px;flex:none;background:radial-gradient(circle at 32% 28%,#C4A5FF,#7C3AED);border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;"></div><div style="font-size:12px;font-weight:800;line-height:1.35;"><span style="color:#FF6B35;">Sarah</span> just logged 8,240 steps 🔥</div></div>
+    <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:14px;padding:10px 12px;"><div style="width:32px;height:32px;flex:none;background:radial-gradient(circle at 32% 28%,#FFA8C5,#F43F72);border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;"></div><div style="font-size:12px;font-weight:800;line-height:1.35;"><span style="color:#FF6B35;">Dev</span> finished Atomic Habits — 34 pages 📖</div></div>
+    <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:14px;padding:10px 12px;"><div style="width:32px;height:32px;flex:none;background:radial-gradient(circle at 32% 28%,#B9E8D8,#2FB78E);border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;"></div><div style="font-size:12px;font-weight:800;line-height:1.35;"><span style="color:#FF6B35;">Priya</span> crushed a gym session 💪</div></div>
+    <div style="display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:14px;padding:10px 12px;"><div style="width:32px;height:32px;flex:none;background:radial-gradient(circle at 32% 28%,#FFE29A,#FFB627);border-radius:46% 54% 52% 48% / 58% 52% 48% 42%;"></div><div style="font-size:12px;font-weight:800;line-height:1.35;"><span style="color:#FF6B35;">Leo</span> passed you in Dorm Dash 🏃 — now #1</div></div>
+  </div>
+
+  <!-- annotation badges -->
+  <div style="position:absolute;top:14px;left:196px;width:26px;height:26px;border-radius:50%;background:#3B2313;color:#FFF7ED;display:flex;align-items:center;justify-content:center;font:800 13px 'Baloo 2';box-shadow:0 0 0 4px rgba(59,35,19,.15);">1</div>
+  <div style="position:absolute;top:14px;right:276px;width:26px;height:26px;border-radius:50%;background:#3B2313;color:#FFF7ED;display:flex;align-items:center;justify-content:center;font:800 13px 'Baloo 2';box-shadow:0 0 0 4px rgba(59,35,19,.15);">2</div>
+  <div style="position:absolute;bottom:14px;left:520px;width:26px;height:26px;border-radius:50%;background:#3B2313;color:#FFF7ED;display:flex;align-items:center;justify-content:center;font:800 13px 'Baloo 2';box-shadow:0 0 0 4px rgba(59,35,19,.15);">3</div>
+</div>
+<div style="padding:14px 18px;background:#FFFFFF;border-top:1px solid rgba(0,0,0,.06);font:11.5px/1.7 ui-monospace,Menlo,monospace;color:rgba(0,0,0,.6);">
+① bottom tab bar becomes a persistent left nav rail (avatar + streak move here) &nbsp;·&nbsp; ② friends feed becomes an always-visible right column &nbsp;·&nbsp; ③ stat rings collapse to a row; races become a 2-up grid — same components, wider grid
+</div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "show a second visual direction of the Home screen" · "add a group-chat / trash-talk screen" · "make the podium screen a shareable card"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;startScreen&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;home&quot;, &quot;options&quot;: [&quot;home&quot;, &quot;tournaments&quot;, &quot;create&quot;, &quot;detail&quot;, &quot;podium&quot;, &quot;ranks&quot;, &quot;friends&quot;, &quot;profile&quot;, &quot;connect&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Prototype&quot; },
+  &quot;mood&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;happy&quot;, &quot;options&quot;: [&quot;happy&quot;, &quot;fired&quot;, &quot;sleepy&quot;], &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Avatar&quot; },
+  &quot;confetti&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Podium&quot; }
+}">
+class Component extends DCLogic {
+  state = { screen: null, tourTab: 'mine', lbTab: 'overall', stravaOn: false, joined: {}, added: {} };
+
+  renderVals() {
+    const s = this.state.screen ?? (this.props.startScreen ?? 'home');
+    const go = (sc) => () => this.setState({ screen: sc });
+
+    const av = (c1, c2) => `radial-gradient(circle at 32% 28%, ${c1}, ${c2})`;
+    const P = {
+      maya:  av('#FFC98A', '#FF6B35'),
+      sarah: av('#C4A5FF', '#7C3AED'),
+      leo:   av('#FFE29A', '#FFB627'),
+      dev:   av('#FFA8C5', '#F43F72'),
+      priya: av('#B9E8D8', '#2FB78E'),
+      tariq: av('#FFB49A', '#F04E23'),
+      emma:  av('#E4C9FF', '#A855F7'),
+      jonas: av('#FFD9A0', '#F59E0B'),
+      zoe:   av('#FFC3B0', '#FB7185'),
+      ana:   av('#C9E4FF', '#5B8DEF'),
+      omar:  av('#D8F0B2', '#84CC16'),
+    };
+
+    // mood tweak
+    const mood = this.props.mood ?? 'happy';
+    const moodMap = {
+      happy: { badge: '⭐', line: "You're on a roll — 2 goals left today", eyeH: '13px' },
+      fired: { badge: '🔥', line: 'Blazing! Longest streak on your floor', eyeH: '13px' },
+      sleepy: { badge: '💤', line: 'Ease in — a short walk counts too', eyeH: '4px' },
+    };
+    const m = moodMap[mood] ?? moodMap.happy;
+
+    // today rings (circumference ≈ 163.4)
+    const C = 163.4;
+    const ring = (pct) => `${Math.round(C * pct)} ${Math.ceil(C)}`;
+    const todayStats = [
+      { icon: '👟', color: '#FF6B35', dash: ring(0.855), val: '6,842', sub: 'of 8,000 steps' },
+      { icon: '📖', color: '#7C3AED', dash: ring(0.733), val: '22', sub: 'of 30 pages' },
+      { icon: '💪', color: '#2FB78E', dash: ring(1), val: '1 / 1', sub: 'gym · done ✓' },
+    ];
+
+    const feed = [
+      { av: P.sarah, name: 'Sarah', text: 'just logged 8,240 steps', pts: '+82 pts', time: '2m', emoji: '🔥' },
+      { av: P.dev, name: 'Dev', text: 'finished Atomic Habits — 34 pages', pts: '+40 pts', time: '18m', emoji: '📖' },
+      { av: P.priya, name: 'Priya', text: 'crushed a gym session', pts: '+50 pts', time: '1h', emoji: '💪' },
+      { av: P.leo, name: 'Leo', text: 'passed you in Dorm Dash — now #1', pts: 'race update', time: '2h', emoji: '😱' },
+      { av: P.zoe, name: 'Zoe', text: 'hit a 21-day streak', pts: '+100 pts bonus', time: '3h', emoji: '🎉' },
+    ];
+
+    // tournaments
+    const tab = this.state.tourTab;
+    const pill = (on) => on
+      ? { bg: '#3B2313', c: '#FFF7ED' }
+      : { bg: '#FFFFFF', c: '#A2846A' };
+    const tourTabs = [
+      { label: 'My races', ...pill(tab === 'mine'), pick: () => this.setState({ tourTab: 'mine' }) },
+      { label: 'Browse open', ...pill(tab === 'browse'), pick: () => this.setState({ tourTab: 'browse' }) },
+    ];
+    const faces = (keys) => keys.map((k) => ({ av: P[k] }));
+    const myRaces = [
+      { name: 'Dorm Dash', icon: '🏃', tileBg: '#FFF1E0', meta: 'Steps · Dorm Floor 3', rank: '#2', players: '8 racers', left: '2d 14h', faces: faces(['leo', 'maya', 'sarah', 'tariq']), open: go('detail') },
+      { name: 'Bookworm Battle', icon: '📚', tileBg: '#F1E8FF', meta: 'Pages · CS 301 Study Group', rank: '#4', players: '6 racers', left: '5d', faces: faces(['dev', 'emma', 'maya', 'jonas']), open: go('detail') },
+      { name: 'Office Olympics', icon: '🏋️', tileBg: '#FFF3D6', meta: 'Mixed · Acme Marketing', rank: '#7', players: '12 racers', left: '1d 3h', faces: faces(['priya', 'jonas', 'zoe', 'omar']), open: go('detail') },
+    ];
+    const joined = this.state.joined;
+    const joinBtn = (id) => joined[id]
+      ? { btnLabel: 'Joined ✓', btnBg: '#EAF7EF', btnC: '#2FB78E', join: () => {} }
+      : { btnLabel: 'Join', btnBg: '#FF6B35', btnC: '#FFFFFF', join: () => this.setState((st) => ({ joined: { ...st.joined, [id]: true } })) };
+    const openRaces = [
+      { name: 'Finals Week Step-Off', icon: '👟', tileBg: '#FFF1E0', meta: 'Steps · CS 301 · 1 week · 14 in', ...joinBtn('a') },
+      { name: '5AM Club', icon: '⏰', tileBg: '#FFF3D6', meta: 'Gym · Public · 2 weeks · 231 in', ...joinBtn('b') },
+      { name: 'Page Turners United', icon: '📖', tileBg: '#F1E8FF', meta: 'Pages · Public · 1 week · 58 in', ...joinBtn('c') },
+      { name: 'Marketing Move-More', icon: '🌀', tileBg: '#EAF7EF', meta: 'Mixed · Acme Marketing · 3 days', ...joinBtn('d') },
+    ];
+
+    // create screen chips
+    const chip = (on) => on
+      ? { bg: '#FFF1E0', c: '#E0641F', bd: '#FF6B35' }
+      : { bg: '#FFFFFF', c: '#A2846A', bd: '#F4E7D7' };
+    const cCat = this.state.cCat ?? 'Steps';
+    const createCats = ['👟 Steps', '📖 Pages', '💪 Gym', '🌀 Mixed'].map((l) => ({
+      label: l, ...chip(l.includes(cCat)), pick: () => this.setState({ cCat: l.split(' ')[1] }),
+    }));
+    const cDur = this.state.cDur ?? '1 week';
+    const createDurs = ['3 days', '1 week', '2 weeks'].map((l) => ({
+      label: l, ...chip(l === cDur), pick: () => this.setState({ cDur: l }),
+    }));
+    const cWho = this.state.cWho ?? 'Friends';
+    const createWho = [
+      { label: 'Friends', icon: '👯' }, { label: 'Class', icon: '🎓' },
+      { label: 'Team', icon: '💼' }, { label: 'Public', icon: '🌍' },
+    ].map((w) => ({ ...w, ...chip(w.label === cWho), pick: () => this.setState({ cWho: w.label }) }));
+
+    // detail rows
+    const mv = (v) => v > 0
+      ? { mv: `▲ ${v}`, mvc: '#2FB78E' }
+      : v < 0 ? { mv: `▼ ${-v}`, mvc: '#E8506B' } : { mv: '—', mvc: '#C9B49C' };
+    const rowStyle = (you, rank) => ({
+      bg: you ? '#FFF1E0' : '#FFFFFF',
+      bd: you ? '#FFB627' : '#FFFFFF',
+      rankC: rank <= 3 ? '#FF6B35' : '#C9A97E',
+    });
+    const D = [
+      ['Leo', P.leo, '58,412', 1, '9,102 today', 1],
+      ['Maya (you)', P.maya, '57,880', -1, 'so close — 532 behind!', 2],
+      ['Sarah', P.sarah, '54,102', 0, '7,940 today', 3],
+      ['Tariq', P.tariq, '49,377', 2, 'on a 6-day streak 🔥', 4],
+      ['Emma', P.emma, '47,910', -1, '6,220 today', 5],
+      ['Jonas', P.jonas, '41,205', -1, '4,875 today', 6],
+      ['Priya', P.priya, '38,640', 0, 'rest day 😴', 7],
+      ['Zoe', P.zoe, '33,118', 0, 'comeback loading…', 8],
+    ];
+    const detailRows = D.map(([name, avv, score, d, sub, rank]) => ({
+      name, av: avv, score, sub, rank, ...mv(d), ...rowStyle(name.includes('you'), rank),
+    }));
+
+    // podium (order: silver, gold, bronze)
+    const podium = [
+      { name: 'Maya (you)', av: P.maya, medal: '🥈', place: '2', score: '57,880', h: '96px', avSize: '62px', block: 'linear-gradient(180deg,#E8E4EC,#C9C4D2)' },
+      { name: 'Sarah', av: P.sarah, medal: '🥇', place: '1', score: '61,004', h: '134px', avSize: '74px', block: 'linear-gradient(180deg,#FFD867,#FFB627)' },
+      { name: 'Leo', av: P.leo, medal: '🥉', place: '3', score: '51,340', h: '72px', avSize: '56px', block: 'linear-gradient(180deg,#F0B490,#D98A5C)' },
+    ];
+    const bonusMedals = [
+      { e: '📈', title: 'Most Improved', who: 'Tariq · +38% steps' },
+      { e: '🔥', title: 'Longest Streak', who: 'Maya (you) · 14 days' },
+      { e: '🎯', title: 'Comeback', who: 'Zoe · last → 4th' },
+      { e: '👑', title: 'Consistency King', who: 'Jonas · 7/7 days' },
+    ];
+
+    // confetti (memoized so animation survives re-renders)
+    if (!this._confetti) {
+      const cols = ['#FFB627', '#FF6B35', '#F43F72', '#2FB78E', '#FFFFFF', '#FFD867'];
+      const bits = [];
+      for (let i = 0; i < 28; i++) {
+        bits.push(React.createElement('div', {
+          key: i,
+          style: {
+            position: 'absolute', top: -30, left: `${(i * 37) % 100}%`,
+            width: 8, height: 13, borderRadius: 2,
+            background: cols[i % cols.length],
+            transform: `rotate(${(i * 53) % 360}deg)`,
+            animation: `mrFall ${2.6 + (i % 5) * 0.5}s linear ${(i * 0.23) % 2.4}s infinite`,
+            opacity: 0.9,
+          },
+        }));
+      }
+      this._confetti = React.createElement('div', {
+        style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 1 },
+      }, bits);
+    }
+    const confettiOn = this.props.confetti ?? true;
+    const confetti = confettiOn && s === 'podium' ? this._confetti : null;
+
+    // leaderboards
+    const lbTab = this.state.lbTab;
+    const lbTabs = [
+      ['overall', '⭐ Overall'], ['steps', '👟 Steps'], ['pages', '📖 Pages'], ['gym', '💪 Gym'],
+    ].map(([id, label]) => ({ label, ...pill(lbTab === id), pick: () => this.setState({ lbTab: id }) }));
+    const LB = {
+      overall: [['Sarah', P.sarah, '2,480 pts', 2], ['Maya (you)', P.maya, '2,391 pts', 0], ['Leo', P.leo, '2,177 pts', -1], ['Dev', P.dev, '2,044 pts', 1], ['Priya', P.priya, '1,932 pts', -2], ['Emma', P.emma, '1,720 pts', 0], ['Jonas', P.jonas, '1,544 pts', 3], ['Zoe', P.zoe, '1,381 pts', -1]],
+      steps: [['Leo', P.leo, '58,412', 1], ['Maya (you)', P.maya, '57,880', -1], ['Sarah', P.sarah, '54,102', 0], ['Tariq', P.tariq, '49,377', 2], ['Emma', P.emma, '47,910', -1], ['Jonas', P.jonas, '41,205', -1]],
+      pages: [['Dev', P.dev, '412 pages', 0], ['Maya (you)', P.maya, '388 pages', 1], ['Emma', P.emma, '344 pages', -1], ['Sarah', P.sarah, '301 pages', 0], ['Jonas', P.jonas, '255 pages', 2]],
+      gym: [['Priya', P.priya, '14 sessions', 0], ['Jonas', P.jonas, '12 sessions', 1], ['Maya (you)', P.maya, '11 sessions', -1], ['Sarah', P.sarah, '9 sessions', 0], ['Tariq', P.tariq, '8 sessions', 0]],
+    };
+    const lbRows = (LB[lbTab] ?? LB.overall).map(([name, avv, score, d], i) => ({
+      name, av: avv, score, rank: i + 1, ...mv(d), ...rowStyle(name.includes('you'), i + 1),
+    }));
+
+    // friends & groups
+    const groups = [
+      { name: 'CS 301 Study Group', icon: '📚', tileBg: '#F1E8FF', meta: '14 members · Bookworm Battle live', badge: "you're #2" },
+      { name: 'Dorm Floor 3', icon: '🛏️', tileBg: '#FFF1E0', meta: '9 members · Dorm Dash live', badge: '2 races' },
+      { name: 'Acme Marketing', icon: '💼', tileBg: '#EAF7EF', meta: '12 members · Office Olympics live', badge: 'new 🏁' },
+    ];
+    const added = this.state.added;
+    const addBtn = (id) => added[id]
+      ? { btnLabel: 'Added ✓', btnBg: '#EAF7EF', btnC: '#2FB78E', add: () => {} }
+      : { btnLabel: '+ Add', btnBg: '#F1E8FF', btnC: '#7C3AED', add: () => this.setState((st) => ({ added: { ...st.added, [id]: true } })) };
+    const suggested = [
+      { name: 'Ana', av: P.ana, meta: 'In CS 301 with you · Lv 9', ...addBtn('ana') },
+      { name: 'Omar', av: P.omar, meta: '3 mutual friends · Lv 15', ...addBtn('omar') },
+    ];
+
+    // profile
+    const outfits = [
+      { e: '🧢', label: 'Cap', op: 1, bd: '#FF6B35' },
+      { e: '🎀', label: 'Bow', op: 1, bd: '#FFFFFF' },
+      { e: '🕶️', label: 'Shades', op: 1, bd: '#FFFFFF' },
+      { e: '🧣', label: 'Scarf · Lv 13', op: 0.45, bd: '#FFFFFF' },
+      { e: '👑', label: 'Crown · 3× gold', op: 0.45, bd: '#FFFFFF' },
+    ];
+    const trophies = [
+      { e: '🥇', label: 'Step-Off W1', bg: '#FFF3D6', op: 1 },
+      { e: '🥇', label: 'Page Sprint', bg: '#FFF3D6', op: 1 },
+      { e: '🥈', label: 'Dorm Dash W3', bg: '#F1EFF4', op: 1 },
+      { e: '🥈', label: 'Gym Gauntlet', bg: '#F1EFF4', op: 1 },
+      { e: '🥉', label: 'Office Olympics', bg: '#F8E8DC', op: 1 },
+      { e: '🔥', label: 'Longest Streak', bg: '#FFF1E0', op: 1 },
+      { e: '👑', label: 'Consistency', bg: '#F1E8FF', op: 1 },
+      { e: '🔒', label: 'Win 3 in a row', bg: '#F4EDE2', op: 0.5 },
+    ];
+    const pStats = [
+      { val: '9.2k', label: 'avg daily steps' },
+      { val: '214', label: 'pages this month' },
+      { val: '11', label: 'gym sessions' },
+      { val: '21', label: 'best streak (days)' },
+    ];
+
+    // connected apps
+    const stravaOn = this.state.stravaOn;
+    const apps = [
+      { name: 'Apple Health', icon: '❤️', tileBg: '#FDECEF', meta: 'Steps · syncing automatically', btnLabel: 'Connected ✓', btnBg: '#EAF7EF', btnC: '#2FB78E', toggle: () => {} },
+      { name: 'Google Fit', icon: '🩵', tileBg: '#EAF3FE', meta: 'Steps & workouts · syncing', btnLabel: 'Connected ✓', btnBg: '#EAF7EF', btnC: '#2FB78E', toggle: () => {} },
+      { name: 'Strava', icon: '🚴', tileBg: '#FFF1E0', meta: stravaOn ? 'Runs & rides · syncing' : 'Runs, rides & gym sessions', btnLabel: stravaOn ? 'Connected ✓' : 'Connect', btnBg: stravaOn ? '#EAF7EF' : '#FF6B35', btnC: stravaOn ? '#2FB78E' : '#FFFFFF', toggle: () => this.setState({ stravaOn: !stravaOn }) },
+    ];
+
+    // bottom nav
+    const navDef = [
+      ['home', '🏠', 'Home', 'home'],
+      ['tournaments', '🏁', 'Races', 'tournaments'],
+      ['ranks', '🏆', 'Ranks', 'ranks'],
+      ['friends', '👥', 'Friends', 'friends'],
+      ['profile', '🙂', 'Profile', 'profile'],
+    ];
+    const navGroup = { create: 'tournaments', detail: 'tournaments', podium: 'tournaments', connect: 'profile' };
+    const active = navGroup[s] ?? s;
+    const navItems = navDef.map(([id, icon, label, target]) => ({
+      icon, label,
+      c: active === id ? '#FF6B35' : '#B49A80',
+      filter: active === id ? 'none' : 'grayscale(1) opacity(.55)',
+      pick: go(target),
+    }));
+
+    return {
+      isHome: s === 'home', isTournaments: s === 'tournaments', isCreate: s === 'create',
+      isDetail: s === 'detail', isPodium: s === 'podium', isRanks: s === 'ranks',
+      isFriends: s === 'friends', isProfile: s === 'profile', isConnect: s === 'connect',
+      goHome: go('home'), goTournaments: go('tournaments'), goCreate: go('create'),
+      goDetail: go('detail'), goPodium: go('podium'), goRanks: go('ranks'),
+      goFriends: go('friends'), goProfile: go('profile'), goConnect: go('connect'),
+      heroAv: P.maya, moodBadge: m.badge, moodLine: m.line, eyeH: m.eyeH,
+      todayStats, feed,
+      tourMine: tab === 'mine', tourBrowse: tab === 'browse', tourTabs, myRaces, openRaces,
+      createCats, createDurs, createWho,
+      detailRows, podium, bonusMedals, confetti,
+      lbTabs, lbRows,
+      groups, suggested,
+      outfits, trophies, pStats, apps,
+      navItems,
+    };
+  }
+}
+</script>
+</body>
+</html>

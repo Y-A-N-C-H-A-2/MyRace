@@ -1,0 +1,262 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Category {
+  steps
+  pages
+  gym
+  mixed
+}
+
+enum RaceDuration {
+  three_days @map("3_days")
+  one_week   @map("1_week")
+  two_weeks  @map("2_weeks")
+}
+
+enum JoinPolicy {
+  friends
+  class
+  team
+  public
+}
+
+enum Mood {
+  happy
+  fired
+  sleepy
+}
+
+enum MedalKind {
+  gold
+  silver
+  bronze
+  special
+}
+
+model User {
+  id           String @id @default(cuid())
+  email        String @unique
+  passwordHash String
+  name         String
+
+  avatarColorA String @default("#FFC98A")
+  avatarColorB String @default("#FF6B35")
+
+  level          Int    @default(1)
+  levelTitle     String @default("Rookie")
+  xp             Int    @default(0)
+  xpToNext       Int    @default(500)
+  streakDays     Int    @default(0)
+  bestStreakDays Int    @default(0)
+  mood           Mood   @default(happy)
+  totalPoints    Int    @default(0)
+
+  // per-user daily targets that drive the home stat rings
+  stepsTarget Int @default(8000)
+  pagesTarget Int @default(30)
+  gymTarget   Int @default(1)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  refreshTokens      RefreshToken[]
+  activities         DailyActivity[]
+  raceEntries        RaceParticipant[]
+  createdRaces       Race[]            @relation("RaceCreator")
+  groupMemberships   GroupMember[]
+  feedEvents         FeedEvent[]
+  friendships        Friendship[]      @relation("FriendshipOwner")
+  friendOf           Friendship[]      @relation("FriendshipTarget")
+  trophies           UserTrophy[]
+  outfits            UserOutfit[]
+  connectedApps      UserConnectedApp[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Race {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  category    Category
+  duration    RaceDuration
+  joinPolicy  JoinPolicy
+  icon        String? // optional emoji override; falls back to category default
+  groupId     String?
+  createdById String?
+  startAt     DateTime     @default(now())
+  endsAt      DateTime
+  createdAt   DateTime     @default(now())
+
+  group        Group?            @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  createdBy    User?             @relation("RaceCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  participants RaceParticipant[]
+
+  @@index([endsAt])
+}
+
+model RaceParticipant {
+  raceId       String
+  userId       String
+  score        Int      @default(0)
+  // rank at the previous period snapshot; used to compute signed `movement`
+  previousRank Int?
+  joinedAt     DateTime @default(now())
+
+  race Race @relation(fields: [raceId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([raceId, userId])
+  @@index([userId])
+}
+
+model DailyActivity {
+  id       String   @id @default(cuid())
+  userId   String
+  date     DateTime @db.Date
+  category Category
+  value    Int      @default(0)
+  points   Int      @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date, category])
+  @@index([date])
+}
+
+model FeedEvent {
+  id          String   @id @default(cuid())
+  userId      String
+  text        String
+  emoji       String
+  pointsLabel String
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+}
+
+model Friendship {
+  userId    String
+  friendId  String
+  createdAt DateTime @default(now())
+
+  user   User @relation("FriendshipOwner", fields: [userId], references: [id], onDelete: Cascade)
+  friend User @relation("FriendshipTarget", fields: [friendId], references: [id], onDelete: Cascade)
+
+  @@id([userId, friendId])
+  @@index([friendId])
+}
+
+model Group {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  icon      String
+  tileColor String
+  createdAt DateTime @default(now())
+
+  members GroupMember[]
+  races   Race[]
+}
+
+model GroupMember {
+  groupId  String
+  userId   String
+  joinedAt DateTime @default(now())
+
+  group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([groupId, userId])
+  @@index([userId])
+}
+
+model Trophy {
+  id        String    @id @default(cuid())
+  emoji     String
+  label     String    @unique
+  kind      MedalKind
+  tileColor String    @default("#FFF3D6")
+  sortOrder Int       @default(0)
+
+  earnedBy UserTrophy[]
+}
+
+model UserTrophy {
+  userId   String
+  trophyId String
+  earnedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trophy Trophy @relation(fields: [trophyId], references: [id], onDelete: Cascade)
+
+  @@id([userId, trophyId])
+}
+
+model Outfit {
+  id          String @id @default(cuid())
+  emoji       String
+  label       String @unique
+  // shown to locked users, e.g. "Lv 13" or "3x gold"
+  unlockHint  String?
+  // when set, the outfit auto-unlocks at this level (used for xpUnlockHint copy)
+  unlockLevel Int?
+  sortOrder   Int    @default(0)
+
+  unlockedBy UserOutfit[]
+}
+
+model UserOutfit {
+  userId     String
+  outfitId   String
+  unlockedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfit Outfit @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+
+  @@id([userId, outfitId])
+}
+
+model ConnectedAppDef {
+  id               String  @id // e.g. "apple_health", "google_fit", "strava"
+  name             String
+  icon             String
+  tileColor        String
+  metaConnected    String
+  metaDisconnected String
+  toggleable       Boolean @default(false)
+  defaultConnected Boolean @default(false)
+  sortOrder        Int     @default(0)
+
+  userStates UserConnectedApp[]
+}
+
+model UserConnectedApp {
+  userId    String
+  appId     String
+  connected Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  user User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  app  ConnectedAppDef @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@id([userId, appId])
+}
