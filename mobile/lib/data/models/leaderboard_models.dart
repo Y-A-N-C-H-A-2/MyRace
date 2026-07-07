@@ -4,6 +4,7 @@ class LeaderboardRow {
   final String name;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiAvatarUrl;
   final String score;
   final int movement;
   final bool isYou;
@@ -14,6 +15,7 @@ class LeaderboardRow {
     required this.name,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiAvatarUrl,
     required this.score,
     required this.movement,
     required this.isYou,
@@ -25,6 +27,7 @@ class LeaderboardRow {
         name: json['name'] as String,
         avatarColorA: json['avatarColorA'] as String,
         avatarColorB: json['avatarColorB'] as String,
+        bitmojiAvatarUrl: json['bitmojiAvatarUrl'] as String?,
         score: json['score'].toString(),
         movement: json['movement'] as int,
         isYou: json['isYou'] as bool,

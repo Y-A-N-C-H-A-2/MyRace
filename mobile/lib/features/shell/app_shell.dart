@@ -6,7 +6,7 @@ import '../../core/app_colors.dart';
 import '../../core/app_text.dart';
 import '../../core/constants.dart';
 import '../../data/providers.dart';
-import '../../widgets/blob_avatar.dart';
+import '../../widgets/user_avatar.dart';
 
 /// Identity-preserving grayscale color matrix used to wash out inactive
 /// tab emojis (mirrors the CSS `filter: grayscale(1)` in the prototype).
@@ -204,10 +204,11 @@ class _NavRail extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  BlobAvatar.fromHex(
+                  UserAvatar(
                     size: 34,
                     colorA: profile.avatarColorA,
                     colorB: profile.avatarColorB,
+                    bitmojiUrl: profile.bitmojiAvatarUrl,
                     showFace: false,
                   ),
                   const SizedBox(width: 10),

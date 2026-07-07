@@ -257,6 +257,13 @@ const CONNECTED_APPS = [
     metaConnected: 'Runs & rides · syncing', metaDisconnected: 'Runs, rides & gym sessions',
     toggleable: true, defaultConnected: false, sortOrder: 3,
   },
+  {
+    // Connection state is derived from User.bitmojiAvatarUrl (OAuth flow),
+    // not from UserConnectedApp — see connectedApps.service.
+    id: 'snapchat', name: 'Snapchat Bitmoji', icon: '👻', tileColor: '#FFFBD1',
+    metaConnected: 'Your Bitmoji is your avatar', metaDisconnected: 'Use your Bitmoji as your avatar',
+    toggleable: false, defaultConnected: false, sortOrder: 4,
+  },
 ];
 
 // Feed sample content ("Friends right now" on Home).

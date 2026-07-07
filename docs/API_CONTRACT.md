@@ -14,6 +14,11 @@ Money/points are plain integers.
   stops used to render that user's blob avatar client-side (see `docs/DESIGN_SPEC.md` for the
   fixed palette used by seed users). The client renders the avatar; the backend never renders
   images.
+- `bitmojiAvatarUrl`: nullable string. Present on **every** payload that carries
+  `avatarColorA`/`avatarColorB` (profile, feed rows, race preview avatars, race detail rows,
+  podium entries, leaderboard rows, suggested friends). When non-null it is the user's Snapchat
+  Bitmoji image URL and clients render it instead of the blob; when null, render the blob from
+  the two colors.
 - `category` enum (races, activities, leaderboards): `"steps" | "pages" | "gym" | "mixed"`.
 - `duration` enum (create race): `"3_days" | "1_week" | "2_weeks"`.
 - `joinPolicy` enum (create race): `"friends" | "class" | "team" | "public"`.
@@ -230,6 +235,35 @@ GET /api/connected-apps
 
 POST /api/connected-apps/:id/toggle
   200: { id, connected: boolean }
+```
+
+The list also includes `{ id: "snapchat", name: "Snapchat Bitmoji", icon: "👻",
+tileColor: "#FFFBD1", toggleable: false }` whose `connected` state reflects whether the user
+has linked their Bitmoji. Toggling it returns `409 APP_REQUIRES_OAUTH` — connect via the
+OAuth endpoints below instead.
+
+## Snapchat Bitmoji (Snap Kit Login Kit)
+
+Web-driven OAuth2 (no native Snap SDK). Requires `SNAP_CLIENT_ID` / `SNAP_CLIENT_SECRET` on
+the backend (from the Snap developer portal, https://kit.snapchat.com); when unset every
+endpoint here returns `503 SNAPCHAT_NOT_CONFIGURED` and clients keep blob avatars.
+
+```
+GET /api/integrations/snapchat/authorize-url
+  200: { url, state }
+  // Open `url` in the system browser. `state` is a short-lived JWT bound to the
+  // requesting user. Snapchat redirects to SNAP_REDIRECT_URI
+  // (default myrace://snapchat-callback) with ?code=…&state=….
+
+POST /api/integrations/snapchat/connect
+  body: { code, state }
+  200: { connected: true, bitmojiAvatarUrl }
+  // Backend verifies state, exchanges the code (client secret stays server-side),
+  // fetches the Bitmoji from Snap's /v1/me, persists it on the user.
+  // 400 INVALID_STATE · 502 SNAPCHAT_TOKEN_EXCHANGE_FAILED · 502 BITMOJI_UNAVAILABLE
+
+DELETE /api/integrations/snapchat
+  200: { connected: false }   // unlink; avatar falls back to the blob
 ```
 
 ## Seed data

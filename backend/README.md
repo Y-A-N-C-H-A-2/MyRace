@@ -57,6 +57,33 @@ Errors are `{ "error": { "code", "message" } }`.
 - `GET /api/friends/groups` · `GET /api/friends/suggested` · `POST /api/friends/:userId/add`
 - `GET /api/connected-apps` · `POST /api/connected-apps/:id/toggle`
 
+## Snapchat Bitmoji (optional)
+
+Users can link their Snapchat account so their real Bitmoji replaces the blob avatar
+everywhere. This uses Snap Kit's **Login Kit** OAuth2 flow, driven entirely web-side —
+the client secret never leaves this backend.
+
+Setup:
+
+1. Create an app at the Snap developer portal (https://kit.snapchat.com), enable
+   **Login Kit** with the Bitmoji avatar scope, and register the redirect URI
+   `myrace://snapchat-callback` (must match `SNAP_REDIRECT_URI`).
+2. Put the credentials in `.env`:
+
+   ```
+   SNAP_CLIENT_ID=your-confidential-client-id
+   SNAP_CLIENT_SECRET=your-client-secret
+   SNAP_REDIRECT_URI=myrace://snapchat-callback
+   ```
+
+3. Restart the server. `GET /api/integrations/snapchat/authorize-url` now returns a real
+   authorize URL; the mobile app takes it from there.
+
+When the env vars are unset the endpoints return `503 SNAPCHAT_NOT_CONFIGURED` and every
+client falls back to blob avatars — the rest of the API is unaffected. Snap's endpoints
+(`accounts.snapchat.com/accounts/oauth2/*`, `kit.api.snapchat.com/v1/me`) are current as of
+this writing; verify against Snap's docs if the flow ever starts failing.
+
 ## Auth model
 
 - Access token: JWT (HS256), 15 min expiry, `JWT_ACCESS_SECRET`.

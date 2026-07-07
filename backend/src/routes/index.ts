@@ -9,6 +9,7 @@ import * as racesController from '../controllers/races.controller';
 import * as leaderboardController from '../controllers/leaderboard.controller';
 import * as friendsController from '../controllers/friends.controller';
 import * as connectedAppsController from '../controllers/connectedApps.controller';
+import * as snapchatController from '../controllers/snapchat.controller';
 
 export const apiRouter = Router();
 
@@ -50,3 +51,8 @@ apiRouter.post('/friends/:userId/add', asyncHandler(friendsController.addFriend)
 // Connected apps
 apiRouter.get('/connected-apps', asyncHandler(connectedAppsController.list));
 apiRouter.post('/connected-apps/:id/toggle', asyncHandler(connectedAppsController.toggle));
+
+// Snapchat Bitmoji (Snap Kit Login Kit OAuth)
+apiRouter.get('/integrations/snapchat/authorize-url', asyncHandler(snapchatController.getAuthorizeUrl));
+apiRouter.post('/integrations/snapchat/connect', asyncHandler(snapchatController.connect));
+apiRouter.delete('/integrations/snapchat', asyncHandler(snapchatController.disconnect));

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/app_colors.dart';
 import '../core/app_text.dart';
 import '../data/models/race_models.dart';
-import 'blob_avatar.dart';
+import 'user_avatar.dart';
 import 'common.dart';
 
 /// Card for a race the user is in ("My races" tab).
@@ -77,10 +77,11 @@ class RaceCard extends StatelessWidget {
                           for (var i = 0; i < race.previewAvatars.length; i++)
                             Positioned(
                               left: i * 20.0,
-                              child: BlobAvatar.fromHex(
+                              child: UserAvatar(
                                 size: 26,
                                 colorA: race.previewAvatars[i].avatarColorA,
                                 colorB: race.previewAvatars[i].avatarColorB,
+                                bitmojiUrl: race.previewAvatars[i].bitmojiAvatarUrl,
                                 showFace: false,
                                 borderColor: Colors.white,
                                 borderWidth: 2,

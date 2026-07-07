@@ -54,6 +54,19 @@ flutter run -d ios
 Sign in with the seeded demo account (`maya@myrace.app` / `Password123!`) or create a
 new account from the signup screen.
 
+## Snapchat Bitmoji avatars
+
+When a user links Snapchat, their real **Bitmoji** replaces the blob mascot on every screen
+(feed, races, leaderboards, podium, profile). Linking happens from **Profile → "Use your
+Bitmoji"** or **Connected apps → Snapchat Bitmoji**: the app opens Snapchat's OAuth page in
+the browser, Snapchat redirects back to the `myrace://snapchat-callback` deep link (registered
+in `AndroidManifest.xml` and `Info.plist`), and the backend finishes the exchange.
+
+This requires the backend to be configured with Snap Kit credentials — see
+`../backend/README.md` ("Snapchat Bitmoji"). Without them the Connect button surfaces the
+server's `SNAPCHAT_NOT_CONFIGURED` message and everyone keeps their blob avatar. Unlinking
+(Profile → Unlink) reverts to the blob instantly.
+
 ## Tests & analysis
 
 ```bash

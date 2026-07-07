@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/app_colors.dart';
 import '../core/app_text.dart';
-import 'blob_avatar.dart';
+import 'user_avatar.dart';
 import 'common.dart';
 
 /// Ranked row shared by Race detail and Leaderboards: rank number, blob
@@ -15,6 +15,7 @@ class RankedRow extends StatelessWidget {
     required this.name,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiUrl,
     required this.score,
     required this.movement,
     required this.isYou,
@@ -25,6 +26,7 @@ class RankedRow extends StatelessWidget {
   final String name;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiUrl;
   final String score;
   final int movement;
   final bool isYou;
@@ -54,7 +56,7 @@ class RankedRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          BlobAvatar.fromHex(size: 40, colorA: avatarColorA, colorB: avatarColorB),
+          UserAvatar(size: 40, colorA: avatarColorA, colorB: avatarColorB, bitmojiUrl: bitmojiUrl),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

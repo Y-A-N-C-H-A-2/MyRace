@@ -6,8 +6,9 @@ import 'package:intl/intl.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_text.dart';
 import '../../data/providers.dart';
-import '../../widgets/blob_avatar.dart';
+import '../../widgets/user_avatar.dart';
 import '../../widgets/common.dart';
+import '../../widgets/primary_button.dart';
 import '../auth/auth_controller.dart';
 
 final _thousands = NumberFormat('#,###');
@@ -32,10 +33,11 @@ class ProfileScreen extends ConsumerWidget {
               // Header: avatar + name + level line + thin XP bar.
               Row(
                 children: [
-                  BlobAvatar.fromHex(
+                  UserAvatar(
                     size: 84,
                     colorA: profile.avatarColorA,
                     colorB: profile.avatarColorB,
+                    bitmojiUrl: profile.bitmojiAvatarUrl,
                     mood: profile.mood,
                     showAccessory: true,
                     showInnerShadow: true,
@@ -62,9 +64,13 @@ class ProfileScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Text('Dress up your blob', style: AppText.baloo(size: 17)),
-              const SizedBox(height: 8),
-              const _OutfitsRow(),
+              _BitmojiCard(connected: profile.bitmojiAvatarUrl != null),
+              if (profile.bitmojiAvatarUrl == null) ...[
+                const SizedBox(height: 16),
+                Text('Dress up your blob', style: AppText.baloo(size: 17)),
+                const SizedBox(height: 8),
+                const _OutfitsRow(),
+              ],
               const SizedBox(height: 16),
               const _TrophyCase(),
               const SizedBox(height: 16),
@@ -128,6 +134,81 @@ class ProfileScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Use your Bitmoji" card: connects Snapchat via OAuth, or shows the linked
+/// state with an unlink action. While linked, the blob outfit section is
+/// hidden (Bitmoji are styled in Snapchat, not here).
+class _BitmojiCard extends ConsumerWidget {
+  const _BitmojiCard({required this.connected});
+
+  final bool connected;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final connectState = ref.watch(snapchatConnectControllerProvider);
+    final busy = connectState.isLoading;
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFBD1), // Snapchat yellow tint
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Row(
+        children: [
+          const Text('👻', style: TextStyle(fontSize: 26)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  connected ? 'Bitmoji linked' : 'Use your Bitmoji',
+                  style: AppText.nunito(size: 14.5, weight: FontWeight.w800),
+                ),
+                Text(
+                  connected
+                      ? 'Styled in Snapchat · shown everywhere in MyRace'
+                      : 'Connect Snapchat to race as your Bitmoji',
+                  style: AppText.nunito(size: 11.5, color: AppColors.textMuted),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          if (busy)
+            const SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(strokeWidth: 2.5),
+            )
+          else
+            JoinPillButton(
+              label: connected ? 'Unlink' : 'Connect',
+              doneLabel: '',
+              done: false,
+              onTap: () async {
+                final controller =
+                    ref.read(snapchatConnectControllerProvider.notifier);
+                final messenger = ScaffoldMessenger.of(context);
+                try {
+                  if (connected) {
+                    await controller.disconnect();
+                  } else {
+                    await controller.connect();
+                    messenger.showSnackBar(const SnackBar(
+                        content: Text('Bitmoji connected 🎉')));
+                  }
+                } catch (e) {
+                  messenger.showSnackBar(SnackBar(content: Text('$e')));
+                }
+              },
+            ),
+        ],
       ),
     );
   }

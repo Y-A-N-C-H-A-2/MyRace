@@ -8,6 +8,7 @@ export interface ProfileDto {
   name: string;
   avatarColorA: string;
   avatarColorB: string;
+  bitmojiAvatarUrl: string | null;
   level: number;
   levelTitle: string;
   xp: number;
@@ -55,6 +56,7 @@ async function toProfileDto(user: User): Promise<ProfileDto> {
     name: user.name,
     avatarColorA: user.avatarColorA,
     avatarColorB: user.avatarColorB,
+      bitmojiAvatarUrl: user.bitmojiAvatarUrl,
     level: user.level,
     levelTitle: user.levelTitle,
     xp: user.xp,

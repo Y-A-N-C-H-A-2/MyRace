@@ -38,6 +38,7 @@ class FeedItem {
   final String name;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiAvatarUrl;
   final String text;
   final String emoji;
   final String pointsLabel;
@@ -49,6 +50,7 @@ class FeedItem {
     required this.name,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiAvatarUrl,
     required this.text,
     required this.emoji,
     required this.pointsLabel,
@@ -61,6 +63,7 @@ class FeedItem {
         name: json['name'] as String,
         avatarColorA: json['avatarColorA'] as String,
         avatarColorB: json['avatarColorB'] as String,
+        bitmojiAvatarUrl: json['bitmojiAvatarUrl'] as String?,
         text: json['text'] as String,
         emoji: json['emoji'] as String,
         pointsLabel: json['pointsLabel'] as String,

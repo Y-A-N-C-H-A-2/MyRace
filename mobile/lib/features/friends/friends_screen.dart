@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/app_colors.dart';
 import '../../core/app_text.dart';
 import '../../data/providers.dart';
-import '../../widgets/blob_avatar.dart';
+import '../../widgets/user_avatar.dart';
 import '../../widgets/common.dart';
 import '../../widgets/primary_button.dart';
 
@@ -151,10 +151,11 @@ class FriendsScreen extends ConsumerWidget {
                         ),
                         child: Row(
                           children: [
-                            BlobAvatar.fromHex(
+                            UserAvatar(
                               size: 40,
                               colorA: person.avatarColorA,
                               colorB: person.avatarColorB,
+                              bitmojiUrl: person.bitmojiAvatarUrl,
                             ),
                             const SizedBox(width: 12),
                             Expanded(

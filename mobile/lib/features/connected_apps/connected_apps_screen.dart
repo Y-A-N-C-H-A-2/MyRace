@@ -76,7 +76,15 @@ class ConnectedAppsScreen extends ConsumerWidget {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          if (!app.toggleable)
+                          if (app.id == 'snapchat')
+                            JoinPillButton(
+                              label: app.connected ? 'Unlink' : 'Connect',
+                              doneLabel: '',
+                              done: false,
+                              onTap: () => _onSnapchatTap(
+                                  context, ref, connected: app.connected),
+                            )
+                          else if (!app.toggleable)
                             Container(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 16, vertical: 9),
@@ -152,5 +160,29 @@ class ConnectedAppsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _onSnapchatTap(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool connected,
+  }) async {
+    final controller = ref.read(snapchatConnectControllerProvider.notifier);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      if (connected) {
+        await controller.disconnect();
+        messenger.showSnackBar(
+          const SnackBar(content: Text('Bitmoji unlinked — back to your blob')),
+        );
+      } else {
+        await controller.connect();
+        messenger.showSnackBar(
+          const SnackBar(content: Text('Bitmoji connected 🎉')),
+        );
+      }
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    }
   }
 }

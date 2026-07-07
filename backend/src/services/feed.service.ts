@@ -6,6 +6,7 @@ export interface FeedItemDto {
   name: string;
   avatarColorA: string;
   avatarColorB: string;
+  bitmojiAvatarUrl: string | null;
   text: string;
   emoji: string;
   pointsLabel: string;
@@ -27,7 +28,7 @@ export async function getFeed(userId: string, limit: number): Promise<FeedItemDt
 
   const events = await prisma.feedEvent.findMany({
     where: { userId: { in: [...friendIds] } },
-    include: { user: { select: { name: true, avatarColorA: true, avatarColorB: true } } },
+    include: { user: { select: { name: true, avatarColorA: true, avatarColorB: true, bitmojiAvatarUrl: true } } },
     orderBy: { createdAt: 'desc' },
     take: limit,
   });
@@ -38,6 +39,7 @@ export async function getFeed(userId: string, limit: number): Promise<FeedItemDt
     name: e.user.name,
     avatarColorA: e.user.avatarColorA,
     avatarColorB: e.user.avatarColorB,
+      bitmojiAvatarUrl: e.user.bitmojiAvatarUrl,
     text: e.text,
     emoji: e.emoji,
     pointsLabel: e.pointsLabel,

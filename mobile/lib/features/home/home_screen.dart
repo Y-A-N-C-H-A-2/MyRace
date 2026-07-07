@@ -11,7 +11,7 @@ import '../../data/models/activity_models.dart';
 import '../../data/models/profile_models.dart';
 import '../../data/providers.dart';
 import '../../widgets/animations.dart';
-import '../../widgets/blob_avatar.dart';
+import '../../widgets/user_avatar.dart';
 import '../../widgets/common.dart';
 import '../../widgets/stat_ring.dart';
 
@@ -188,10 +188,11 @@ class _HeroCard extends StatelessWidget {
       child: Row(
         children: [
           Floating(
-            child: BlobAvatar(
+            child: UserAvatar(
               size: 92,
-              colorA: AvatarColors.parseHex(profile.avatarColorA),
-              colorB: AvatarColors.parseHex(profile.avatarColorB),
+              colorA: profile.avatarColorA,
+              colorB: profile.avatarColorB,
+              bitmojiUrl: profile.bitmojiAvatarUrl,
               mood: profile.mood,
               showAccessory: true,
               showInnerShadow: true,
@@ -331,10 +332,11 @@ class _FeedCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          BlobAvatar.fromHex(
+          UserAvatar(
             size: 42,
             colorA: item.avatarColorA,
             colorB: item.avatarColorB,
+            bitmojiUrl: item.bitmojiAvatarUrl,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -621,10 +623,11 @@ class _WideFeedColumn extends ConsumerWidget {
                 ),
                 child: Row(
                   children: [
-                    BlobAvatar.fromHex(
+                    UserAvatar(
                       size: 32,
                       colorA: item.avatarColorA,
                       colorB: item.avatarColorB,
+                      bitmojiUrl: item.bitmojiAvatarUrl,
                       showFace: false,
                     ),
                     const SizedBox(width: 10),

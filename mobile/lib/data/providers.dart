@@ -9,6 +9,7 @@ import 'models/profile_models.dart';
 import 'models/race_models.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/connected_apps_repository.dart';
+import 'repositories/snapchat_repository.dart';
 import 'repositories/friends_repository.dart';
 import 'repositories/leaderboard_repository.dart';
 import 'repositories/profile_repository.dart';
@@ -37,6 +38,8 @@ final friendsRepositoryProvider =
     Provider<FriendsRepository>((ref) => FriendsRepository(ref.watch(apiClientProvider)));
 final connectedAppsRepositoryProvider = Provider<ConnectedAppsRepository>(
     (ref) => ConnectedAppsRepository(ref.watch(apiClientProvider)));
+final snapchatRepositoryProvider =
+    Provider<SnapchatRepository>((ref) => SnapchatRepository(ref.watch(apiClientProvider)));
 
 // ── Profile / Home ──────────────────────────────────────────────────────────
 
@@ -194,5 +197,49 @@ class ConnectedAppsNotifier extends AsyncNotifier<List<ConnectedApp>> {
       state = AsyncData(current);
       rethrow;
     }
+  }
+}
+
+
+// ── Snapchat Bitmoji ────────────────────────────────────────────────────────
+
+/// Runs the full Snapchat OAuth flow, then refreshes everything that renders
+/// avatars so the new Bitmoji shows up immediately.
+final snapchatConnectControllerProvider =
+    AsyncNotifierProvider<SnapchatConnectController, void>(
+        SnapchatConnectController.new);
+
+class SnapchatConnectController extends AsyncNotifier<void> {
+  @override
+  Future<void> build() async {}
+
+  Future<void> connect() async {
+    state = const AsyncLoading();
+    try {
+      await ref.read(snapchatRepositoryProvider).connect();
+      _refreshAvatarConsumers();
+      state = const AsyncData(null);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
+    }
+  }
+
+  Future<void> disconnect() async {
+    state = const AsyncLoading();
+    try {
+      await ref.read(snapchatRepositoryProvider).disconnect();
+      _refreshAvatarConsumers();
+      state = const AsyncData(null);
+    } catch (e, st) {
+      state = AsyncError(e, st);
+      rethrow;
+    }
+  }
+
+  void _refreshAvatarConsumers() {
+    ref.invalidate(profileProvider);
+    ref.invalidate(connectedAppsProvider);
+    ref.invalidate(feedProvider);
   }
 }

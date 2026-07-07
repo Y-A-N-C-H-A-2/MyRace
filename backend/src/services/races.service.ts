@@ -16,7 +16,7 @@ type RaceWithRelations = Prisma.RaceGetPayload<{
   include: {
     group: true;
     participants: {
-      include: { user: { select: { id: true; name: true; avatarColorA: true; avatarColorB: true; streakDays: true } } };
+      include: { user: { select: { id: true; name: true; avatarColorA: true; avatarColorB: true, bitmojiAvatarUrl: true; streakDays: true } } };
     };
   };
 }>;
@@ -25,7 +25,7 @@ const raceInclude = {
   group: true,
   participants: {
     include: {
-      user: { select: { id: true, name: true, avatarColorA: true, avatarColorB: true, streakDays: true } },
+      user: { select: { id: true, name: true, avatarColorA: true, avatarColorB: true, bitmojiAvatarUrl: true, streakDays: true } },
     },
   },
 } satisfies Prisma.RaceInclude;
@@ -37,6 +37,7 @@ interface RankedParticipant {
   name: string;
   avatarColorA: string;
   avatarColorB: string;
+  bitmojiAvatarUrl: string | null;
   score: number;
   streakDays: number;
   previousRank: number | null;
@@ -56,6 +57,7 @@ function rankParticipants(race: RaceWithRelations): RankedParticipant[] {
       name: p.user.name,
       avatarColorA: p.user.avatarColorA,
       avatarColorB: p.user.avatarColorB,
+      bitmojiAvatarUrl: p.user.bitmojiAvatarUrl,
       score: p.score,
       streakDays: p.user.streakDays,
       previousRank: p.previousRank,
@@ -90,6 +92,7 @@ function toMineDto(race: RaceWithRelations, userId: string) {
       userId: r.userId,
       avatarColorA: r.avatarColorA,
       avatarColorB: r.avatarColorB,
+      bitmojiAvatarUrl: r.bitmojiAvatarUrl,
     })),
   };
 }
@@ -229,6 +232,7 @@ export async function getDetail(userId: string, raceId: string) {
       name: r.name,
       avatarColorA: r.avatarColorA,
       avatarColorB: r.avatarColorB,
+      bitmojiAvatarUrl: r.bitmojiAvatarUrl,
       score: scoreLabel(race.category, r.score),
       subtext,
       movement: r.movement,
@@ -275,6 +279,7 @@ export async function getPodium(userId: string, raceId: string) {
     name: r.name,
     avatarColorA: r.avatarColorA,
     avatarColorB: r.avatarColorB,
+      bitmojiAvatarUrl: r.bitmojiAvatarUrl,
     score: scoreLabel(race.category, r.score),
     medal: medals[i]!,
   }));

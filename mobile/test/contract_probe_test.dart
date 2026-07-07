@@ -96,6 +96,8 @@ void main() {
     final apps = (await get('/connected-apps') as List)
         .map((e) => ConnectedApp.fromJson(e as Map<String, dynamic>))
         .toList();
-    expect(apps, hasLength(3));
+    // Apple Health, Google Fit, Strava + Snapchat Bitmoji.
+    expect(apps, hasLength(4));
+    expect(apps.map((a) => a.id), contains('snapchat'));
   });
 }

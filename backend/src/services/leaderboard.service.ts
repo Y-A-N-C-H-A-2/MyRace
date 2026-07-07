@@ -18,6 +18,7 @@ export interface LeaderboardRowDto {
   name: string;
   avatarColorA: string;
   avatarColorB: string;
+  bitmojiAvatarUrl: string | null;
   score: string;
   movement: number;
   isYou: boolean;
@@ -62,7 +63,7 @@ export async function getLeaderboard(
   const ids = await circleUserIds(userId);
   const users = await prisma.user.findMany({
     where: { id: { in: ids } },
-    select: { id: true, name: true, avatarColorA: true, avatarColorB: true, totalPoints: true },
+    select: { id: true, name: true, avatarColorA: true, avatarColorB: true, bitmojiAvatarUrl: true, totalPoints: true },
   });
 
   const activityCategory: Category | null = category === 'overall' ? null : category;
@@ -117,6 +118,7 @@ export async function getLeaderboard(
         name: u.name,
         avatarColorA: u.avatarColorA,
         avatarColorB: u.avatarColorB,
+      bitmojiAvatarUrl: u.bitmojiAvatarUrl,
         score: scoreLabel(category === 'overall' ? 'overall' : category, totals.get(id) ?? 0),
         movement: (previousRanks.get(id) ?? rank) - rank,
         isYou: id === userId,

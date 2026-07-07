@@ -81,7 +81,7 @@ export async function getSuggested(userId: string) {
       id: true,
       name: true,
       avatarColorA: true,
-      avatarColorB: true,
+      avatarColorB: true, bitmojiAvatarUrl: true,
       level: true,
       groupMemberships: {
         where: { groupId: { in: myGroupIds } },
@@ -117,6 +117,7 @@ export async function getSuggested(userId: string) {
         name: c.name,
         avatarColorA: c.avatarColorA,
         avatarColorB: c.avatarColorB,
+      bitmojiAvatarUrl: c.bitmojiAvatarUrl,
         meta,
         added: false,
         weight,

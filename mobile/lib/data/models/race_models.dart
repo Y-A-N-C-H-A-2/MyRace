@@ -4,17 +4,20 @@ class AvatarPreview {
   final String userId;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiAvatarUrl;
 
   const AvatarPreview({
     required this.userId,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiAvatarUrl,
   });
 
   factory AvatarPreview.fromJson(Map<String, dynamic> json) => AvatarPreview(
         userId: json['userId'] as String,
         avatarColorA: json['avatarColorA'] as String,
         avatarColorB: json['avatarColorB'] as String,
+        bitmojiAvatarUrl: json['bitmojiAvatarUrl'] as String?,
       );
 }
 
@@ -108,6 +111,7 @@ class RaceRow {
   final String name;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiAvatarUrl;
   final String score;
   final String subtext;
   final int movement;
@@ -119,6 +123,7 @@ class RaceRow {
     required this.name,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiAvatarUrl,
     required this.score,
     required this.subtext,
     required this.movement,
@@ -131,6 +136,7 @@ class RaceRow {
         name: json['name'] as String,
         avatarColorA: json['avatarColorA'] as String,
         avatarColorB: json['avatarColorB'] as String,
+        bitmojiAvatarUrl: json['bitmojiAvatarUrl'] as String?,
         score: json['score'].toString(),
         subtext: json['subtext'] as String,
         movement: json['movement'] as int,
@@ -179,6 +185,7 @@ class PodiumEntry {
   final String name;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiAvatarUrl;
   final String score;
   final String medal;
 
@@ -188,6 +195,7 @@ class PodiumEntry {
     required this.name,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiAvatarUrl,
     required this.score,
     required this.medal,
   });
@@ -198,6 +206,7 @@ class PodiumEntry {
         name: json['name'] as String,
         avatarColorA: json['avatarColorA'] as String,
         avatarColorB: json['avatarColorB'] as String,
+        bitmojiAvatarUrl: json['bitmojiAvatarUrl'] as String?,
         score: json['score'].toString(),
         medal: json['medal'] as String,
       );

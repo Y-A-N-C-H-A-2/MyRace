@@ -147,6 +147,7 @@ class RaceDetailScreen extends ConsumerWidget {
                         name: row.name,
                         avatarColorA: row.avatarColorA,
                         avatarColorB: row.avatarColorB,
+                      bitmojiUrl: row.bitmojiAvatarUrl,
                         score: row.score,
                         movement: row.movement,
                         isYou: row.isYou,

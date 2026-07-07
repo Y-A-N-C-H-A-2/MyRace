@@ -16,4 +16,11 @@ export const env = {
   jwtRefreshSecret: required('JWT_REFRESH_SECRET'),
   port: Number(process.env.PORT ?? 4000),
   nodeEnv: process.env.NODE_ENV ?? 'development',
+
+  // Snap Kit (Login Kit / Bitmoji). Optional: when unset, the Snapchat
+  // integration endpoints respond 503 SNAPCHAT_NOT_CONFIGURED and clients
+  // fall back to blob avatars.
+  snapClientId: process.env.SNAP_CLIENT_ID ?? '',
+  snapClientSecret: process.env.SNAP_CLIENT_SECRET ?? '',
+  snapRedirectUri: process.env.SNAP_REDIRECT_URI ?? 'myrace://snapchat-callback',
 };

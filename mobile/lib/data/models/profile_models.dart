@@ -5,6 +5,7 @@ class Profile {
   final String name;
   final String avatarColorA;
   final String avatarColorB;
+  final String? bitmojiAvatarUrl;
   final int level;
   final String levelTitle;
   final int xp;
@@ -22,6 +23,7 @@ class Profile {
     required this.name,
     required this.avatarColorA,
     required this.avatarColorB,
+    this.bitmojiAvatarUrl,
     required this.level,
     required this.levelTitle,
     required this.xp,
@@ -40,6 +42,7 @@ class Profile {
         name: json['name'] as String,
         avatarColorA: json['avatarColorA'] as String,
         avatarColorB: json['avatarColorB'] as String,
+        bitmojiAvatarUrl: json['bitmojiAvatarUrl'] as String?,
         level: json['level'] as int,
         levelTitle: json['levelTitle'] as String,
         xp: json['xp'] as int,

@@ -49,6 +49,11 @@ model User {
   avatarColorA String @default("#FFC98A")
   avatarColorB String @default("#FF6B35")
 
+  // Snapchat Bitmoji (Snap Kit Login Kit) — when linked, clients render the
+  // Bitmoji image instead of the blob-mascot gradient.
+  bitmojiAvatarUrl String?
+  snapExternalId   String? @unique
+
   level          Int    @default(1)
   levelTitle     String @default("Rookie")
   xp             Int    @default(0)

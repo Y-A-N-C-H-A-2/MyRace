@@ -7,7 +7,7 @@ import '../../core/app_text.dart';
 import '../../data/models/race_models.dart';
 import '../../data/providers.dart';
 import '../../widgets/animations.dart';
-import '../../widgets/blob_avatar.dart';
+import '../../widgets/user_avatar.dart';
 import '../../widgets/common.dart';
 import 'confetti.dart';
 
@@ -258,10 +258,11 @@ class _PodiumColumn extends StatelessWidget {
         children: [
           Text(entry.medal, style: const TextStyle(fontSize: 26, height: 1.1)),
           const SizedBox(height: 8),
-          BlobAvatar.fromHex(
+          UserAvatar(
             size: _avatarSizes[entry.place] ?? 60,
             colorA: entry.avatarColorA,
             colorB: entry.avatarColorB,
+            bitmojiUrl: entry.bitmojiAvatarUrl,
             borderColor: Colors.white.withValues(alpha: 0.5),
             borderWidth: 3,
           ),
