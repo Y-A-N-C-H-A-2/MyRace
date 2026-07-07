@@ -156,6 +156,7 @@ GET /api/races/open
 POST /api/races
   body: { name, category, duration, joinPolicy }
   200: { id, name, category, ... }   // same shape as a "mine" race, rank/players reflect creator only
+  409: RACE_NAME_TAKEN               // race names are unique; pick another name
 
 POST /api/races/:id/join
   200: { joined: true }

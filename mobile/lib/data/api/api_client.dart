@@ -92,7 +92,17 @@ class ApiClient {
 
   Future<bool>? _refreshFuture;
 
-  bool _isAuthPath(String path) => path.contains('/auth/');
+  /// Public auth endpoints: no bearer token is attached, and a 401 from them
+  /// never triggers a silent refresh. `/auth/me` is deliberately not listed —
+  /// it requires the access token like any other authenticated endpoint.
+  static const _publicAuthPaths = [
+    '/auth/login',
+    '/auth/register',
+    '/auth/refresh',
+    '/auth/logout',
+  ];
+
+  bool _isAuthPath(String path) => _publicAuthPaths.any(path.endsWith);
 
   /// Ensures only one refresh call happens at a time even if several
   /// requests 401 concurrently.

@@ -65,6 +65,10 @@ function rankParticipants(race: RaceWithRelations): RankedParticipant[] {
   });
 }
 
+function isUniqueViolation(err: unknown): boolean {
+  return err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002';
+}
+
 function raceIcon(race: { icon: string | null; category: Category }): string {
   return race.icon ?? CATEGORY_META[race.category].icon;
 }
@@ -143,21 +147,27 @@ export async function create(
   const now = new Date();
   const endsAt = new Date(now.getTime() + DURATION_DAYS[input.duration] * 24 * 60 * 60 * 1000);
 
-  const race = await prisma.race.create({
-    data: {
-      name: input.name,
-      category: input.category,
-      duration: input.duration,
-      joinPolicy: input.joinPolicy,
-      createdById: userId,
-      startAt: now,
-      endsAt,
-      participants: { create: { userId } },
-    },
-    include: raceInclude,
-  });
-
-  return toMineDto(race, userId);
+  try {
+    const race = await prisma.race.create({
+      data: {
+        name: input.name,
+        category: input.category,
+        duration: input.duration,
+        joinPolicy: input.joinPolicy,
+        createdById: userId,
+        startAt: now,
+        endsAt,
+        participants: { create: { userId } },
+      },
+      include: raceInclude,
+    });
+    return toMineDto(race, userId);
+  } catch (err) {
+    if (isUniqueViolation(err)) {
+      throw conflict('RACE_NAME_TAKEN', 'A race with this name already exists — pick another name');
+    }
+    throw err;
+  }
 }
 
 export async function join(userId: string, raceId: string): Promise<{ joined: true }> {
@@ -171,17 +181,22 @@ export async function join(userId: string, raceId: string): Promise<{ joined: tr
     where: { raceId_userId: { raceId, userId } },
   });
   if (!existing) {
-    await prisma.$transaction([
-      prisma.raceParticipant.create({ data: { raceId, userId } }),
-      prisma.feedEvent.create({
-        data: {
-          userId,
-          text: `joined ${race.name}`,
-          emoji: '🏁',
-          pointsLabel: 'race update',
-        },
-      }),
-    ]);
+    try {
+      await prisma.$transaction([
+        prisma.raceParticipant.create({ data: { raceId, userId } }),
+        prisma.feedEvent.create({
+          data: {
+            userId,
+            text: `joined ${race.name}`,
+            emoji: '🏁',
+            pointsLabel: 'race update',
+          },
+        }),
+      ]);
+    } catch (err) {
+      // A concurrent request already created the participant row — same outcome.
+      if (!isUniqueViolation(err)) throw err;
+    }
   }
   return { joined: true };
 }
