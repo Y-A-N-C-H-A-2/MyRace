@@ -140,9 +140,11 @@ class ApiClient {
           DioExceptionType.connectionTimeout ||
           DioExceptionType.receiveTimeout ||
           DioExceptionType.sendTimeout =>
-            'The connection timed out. Check that the backend is running and reachable.',
+            'The connection timed out reaching ${Env.apiBaseUrl}. '
+                'Check that the backend is running and reachable.',
           DioExceptionType.connectionError =>
-            'Could not reach the server. Check your connection and API base URL.',
+            'Could not reach the server at ${Env.apiBaseUrl}. '
+                'Is the backend running? (cd backend && npm run dev)',
           _ => error.message ?? 'Something went wrong',
         },
         statusCode: error.response?.statusCode,
