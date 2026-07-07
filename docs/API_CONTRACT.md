@@ -244,9 +244,12 @@ OAuth endpoints below instead.
 
 ## Snapchat Bitmoji (Snap Kit Login Kit)
 
-Web-driven OAuth2 (no native Snap SDK). Requires `SNAP_CLIENT_ID` / `SNAP_CLIENT_SECRET` on
-the backend (from the Snap developer portal, https://kit.snapchat.com); when unset every
-endpoint here returns `503 SNAPCHAT_NOT_CONFIGURED` and clients keep blob avatars.
+Web-driven OAuth2 (no native Snap SDK). Requires `SNAP_CLIENT_ID` on the backend (from the
+Snap developer portal, https://kit.snapchat.com). With only a **public** client ID the backend
+runs PKCE (S256 challenge, verifier kept server-side encrypted inside the state JWT); if
+`SNAP_CLIENT_SECRET` is also set it uses the confidential-client exchange instead. When
+`SNAP_CLIENT_ID` is unset every endpoint here returns `503 SNAPCHAT_NOT_CONFIGURED` and
+clients keep blob avatars.
 
 ```
 GET /api/integrations/snapchat/authorize-url

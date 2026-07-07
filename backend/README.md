@@ -68,8 +68,18 @@ Setup:
 1. Create an app at the Snap developer portal (https://kit.snapchat.com), enable
    **Login Kit** with the Bitmoji avatar scope, and register the redirect URI
    `myrace://snapchat-callback` (must match `SNAP_REDIRECT_URI`).
-2. Put the credentials in `.env`:
+2. Put the credentials in `.env`. Two options:
 
+   **Public client + PKCE (simplest — no secret):**
+   ```
+   SNAP_CLIENT_ID=your-public-oauth2-client-id
+   SNAP_REDIRECT_URI=myrace://snapchat-callback
+   ```
+   When `SNAP_CLIENT_SECRET` is unset the server automatically runs the PKCE flow:
+   S256 `code_challenge` on the authorize URL, and the `code_verifier` (carried
+   AES-256-GCM-encrypted inside the state JWT) at token exchange.
+
+   **Confidential client (server-managed secret):**
    ```
    SNAP_CLIENT_ID=your-confidential-client-id
    SNAP_CLIENT_SECRET=your-client-secret
@@ -79,7 +89,7 @@ Setup:
 3. Restart the server. `GET /api/integrations/snapchat/authorize-url` now returns a real
    authorize URL; the mobile app takes it from there.
 
-When the env vars are unset the endpoints return `503 SNAPCHAT_NOT_CONFIGURED` and every
+When `SNAP_CLIENT_ID` is unset the endpoints return `503 SNAPCHAT_NOT_CONFIGURED` and every
 client falls back to blob avatars — the rest of the API is unaffected. Snap's endpoints
 (`accounts.snapchat.com/accounts/oauth2/*`, `kit.api.snapchat.com/v1/me`) are current as of
 this writing; verify against Snap's docs if the flow ever starts failing.
